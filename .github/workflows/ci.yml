@@ -1,0 +1,21 @@
+name: ci
+
+on:
+  push:
+    branches: [cidoctor/typecheck-integration]
+
+permissions:
+  contents: read
+
+jobs:
+  typecheck:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "24.15.0"
+      - run: npm ci --ignore-scripts --no-audit --no-fund
+      - run: npm run typecheck
